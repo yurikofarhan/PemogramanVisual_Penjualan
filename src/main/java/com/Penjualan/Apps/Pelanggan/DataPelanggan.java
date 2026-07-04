@@ -348,7 +348,7 @@ public class DataPelanggan extends javax.swing.JFrame {
         }
 
         try {
-            String sql = "update pelanggan set nmplgn=?, jenis=?, telepon=?, alamat=? where id='" + txtid.getText() + "'";
+            String sql = "update pelanggan set nmplgn=?, jk=?, telp=?, alamat=? where id='" + txtid.getText() + "'";
             PreparedStatement stat = conn.prepareStatement(sql);
             stat.setString(1, txtnm.getText());
             stat.setString(2, jenis);
@@ -367,8 +367,7 @@ public class DataPelanggan extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-        // TODO add your handling code here:
-        int ok = JOptionPane.showConfirmDialog(null, "hapus", "konfirmasi dialog", JOptionPane.YES_NO_OPTION);
+        int ok = JOptionPane.showConfirmDialog(null, "Yakin ingin Hapus data ini?", "konfirmasi dialog", JOptionPane.YES_NO_OPTION);
         if (ok == 0) {
             String sql = "delete from pelanggan where id = '" + txtid.getText() + "'";
             try {

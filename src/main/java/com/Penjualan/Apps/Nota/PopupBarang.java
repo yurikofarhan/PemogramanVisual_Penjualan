@@ -33,14 +33,20 @@ public class PopupBarang extends javax.swing.JFrame {
     }
 
     protected void datatable() {
-        Object[] Baris = {"Kode Barang", "Nama Barang", "Jenis", "Harga Beli", "Harga Jual"};
+        Object[] Baris = {
+            "Kode Barang",
+            "Nama Barang",
+            "Jenis",
+            "Harga Beli",
+            "Harga Jual",
+            "Stok"
+        };
         tabmode = new DefaultTableModel(null, Baris);
         String cariitem = txtcari.getText();
         try {
-            String sql = "SELECT * FROM barang1 WHERE kdbrg LIKE '%" + cariitem
-                    + "%' OR nmbrg LIKE '%" + cariitem
-                    + "%' ORDER BY kdbrg ASC";
-            java.sql.Statement stat = conn.createStatement();
+            String sql = "SELECT * FROM barang where kdbrg like '%" + cariitem + "%' or nmbrg like '%" + cariitem + "%' order by kdbrg asc";
+
+            Statement stat = conn.createStatement();
             ResultSet hasil = stat.executeQuery(sql);
             while (hasil.next()) {
                 tabmode.addRow(new Object[]{
@@ -48,11 +54,14 @@ public class PopupBarang extends javax.swing.JFrame {
                     hasil.getString(2),
                     hasil.getString(3),
                     hasil.getString(4),
-                    hasil.getString(5)
+                    hasil.getString(5),
+                    hasil.getString(6)
                 });
             }
-            jTable1.setModel(tabmode);
+            tblBarang.setModel(tabmode);
         } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "data gagal dipanggil" + e);
+            e.printStackTrace();
         }
     }
 
@@ -68,7 +77,7 @@ public class PopupBarang extends javax.swing.JFrame {
         jButton1 = new javax.swing.JButton();
         txtcari = new javax.swing.JTextField();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tblBarang = new javax.swing.JTable();
         jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -82,7 +91,7 @@ public class PopupBarang extends javax.swing.JFrame {
             }
         });
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tblBarang.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -93,12 +102,12 @@ public class PopupBarang extends javax.swing.JFrame {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        jTable1.addMouseListener(new java.awt.event.MouseAdapter() {
+        tblBarang.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                jTable1MouseClicked(evt);
+                tblBarangMouseClicked(evt);
             }
         });
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(tblBarang);
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel1.setText("PopUp Barang");
@@ -136,16 +145,16 @@ public class PopupBarang extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jTable1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTable1MouseClicked
-        int tabelPelanggan = jTable1.getSelectedRow();
-        brg.kdbrg = jTable1.getValueAt(tabelPelanggan, 0).toString();
-        brg.nmbrg = jTable1.getValueAt(tabelPelanggan, 1).toString();
-        brg.jenisbrg = jTable1.getValueAt(tabelPelanggan, 2).toString();
-        brg.hb = jTable1.getValueAt(tabelPelanggan, 3).toString();
-        brg.hj = jTable1.getValueAt(tabelPelanggan, 4).toString();
+    private void tblBarangMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblBarangMouseClicked
+        int tabelPelanggan = tblBarang.getSelectedRow();
+        brg.kdbrg = tblBarang.getValueAt(tabelPelanggan, 0).toString();
+        brg.nmbrg = tblBarang.getValueAt(tabelPelanggan, 1).toString();
+        brg.jenisbrg = tblBarang.getValueAt(tabelPelanggan, 2).toString();
+        brg.hb = tblBarang.getValueAt(tabelPelanggan, 3).toString();
+        brg.hj = tblBarang.getValueAt(tabelPelanggan, 4).toString();
         brg.itemTerpilihBrg();
         this.dispose();
-    }//GEN-LAST:event_jTable1MouseClicked
+    }//GEN-LAST:event_tblBarangMouseClicked
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         datatable();
@@ -186,7 +195,7 @@ public class PopupBarang extends javax.swing.JFrame {
     private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JTable tblBarang;
     private javax.swing.JTextField txtcari;
     // End of variables declaration//GEN-END:variables
 }
