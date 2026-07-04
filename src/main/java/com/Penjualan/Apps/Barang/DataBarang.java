@@ -32,17 +32,24 @@ public class DataBarang extends javax.swing.JFrame {
         aktif();
         datatable();
         cmbJenis.setModel(new DefaultComboBoxModel<>(new String[]{
-            "-", "Makanan", "Minuman"
+            "-",
+            "Aksesoris",
+            "Storage",
+            "Audio",
+            "Kamera",
+            "Monitor",
+            "Komponen",
+            "Printer"
         }));
 
     }
 
     protected void aktif() {
-        txtId.requestFocus();
+        txtKode.requestFocus();
     }
 
     protected void kosong() {
-        txtId.setText("");
+        txtKode.setText("");
         txtNama.setText("");
         txtJual.setText("");
         txtBeli.setText("");
@@ -52,11 +59,18 @@ public class DataBarang extends javax.swing.JFrame {
     }
 
     protected void datatable() {
-        Object[] Baris = {"ID Barang", "Nama Barang", "Harga Jual", "Harga Beli", "Stok", "Jenis"};
+        Object[] Baris = {
+            "Kode Barang",
+            "Nama Barang",
+            "Jenis",
+            "Harga Beli",
+            "Harga Jual",
+            "Stok"
+        };
         tabmode = new DefaultTableModel(null, Baris);
         String cariitem = txtcari.getText();
         try {
-            String sql = "SELECT * FROM barang where id like '%" + cariitem + "%' or nama like '%" + cariitem + "%' order by id asc";
+            String sql = "SELECT * FROM barang where kdbrg like '%" + cariitem + "%' or nmbrg like '%" + cariitem + "%' order by kdbrg asc";
 
             Statement stat = conn.createStatement();
             ResultSet hasil = stat.executeQuery(sql);
@@ -73,6 +87,7 @@ public class DataBarang extends javax.swing.JFrame {
             tblBarang.setModel(tabmode);
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, "data gagal dipanggil" + e);
+            e.printStackTrace();
         }
     }
 
@@ -88,7 +103,7 @@ public class DataBarang extends javax.swing.JFrame {
         buttonGroup1 = new javax.swing.ButtonGroup();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
-        txtId = new javax.swing.JTextField();
+        txtKode = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
         txtNama = new javax.swing.JTextField();
         jScrollPane1 = new javax.swing.JScrollPane();
@@ -116,9 +131,9 @@ public class DataBarang extends javax.swing.JFrame {
         jLabel1.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
         jLabel1.setText("Data Barang");
 
-        jLabel2.setText("ID Barang");
+        jLabel2.setText("Kode Barang");
 
-        txtId.addActionListener(this::txtIdActionPerformed);
+        txtKode.addActionListener(this::txtKodeActionPerformed);
 
         jLabel3.setText("Nama Barang");
 
@@ -201,27 +216,36 @@ public class DataBarang extends javax.swing.JFrame {
                         .addGap(87, 87, 87)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addComponent(jLabel2)
-                                        .addGap(80, 80, 80)
-                                        .addComponent(txtId, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGroup(layout.createSequentialGroup()
+                                .addComponent(txtcari, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jButton6))
+                            .addComponent(jLabel8)
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 534, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                                        .addComponent(jLabel3)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(txtNama, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
                                         .addComponent(jLabel7)
                                         .addGap(77, 77, 77)
-                                        .addComponent(txtBeli, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(txtBeli))
+                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
                                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                             .addComponent(jLabel9)
                                             .addComponent(jLabel10)
                                             .addComponent(jLabel11))
                                         .addGap(66, 66, 66)
-                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                                .addComponent(txtJual, javax.swing.GroupLayout.DEFAULT_SIZE, 142, Short.MAX_VALUE)
-                                                .addComponent(txtStok))
-                                            .addComponent(cmbJenis, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                                .addGap(81, 81, 81)
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(txtJual)
+                                            .addComponent(txtStok)
+                                            .addComponent(cmbJenis, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                                        .addComponent(jLabel2)
+                                        .addGap(64, 64, 64)
+                                        .addComponent(txtKode, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addGap(73, 73, 73)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addGroup(layout.createSequentialGroup()
                                         .addComponent(jButton2)
@@ -232,18 +256,8 @@ public class DataBarang extends javax.swing.JFrame {
                                     .addGroup(layout.createSequentialGroup()
                                         .addComponent(jButton1)
                                         .addGap(18, 18, 18)
-                                        .addComponent(jButton7))))
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(jLabel3)
-                                .addGap(59, 59, 59)
-                                .addComponent(txtNama, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(txtcari, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jButton6))
-                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel8))))
-                .addContainerGap(78, Short.MAX_VALUE))
+                                        .addComponent(jButton7)))))))
+                .addContainerGap(62, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -252,15 +266,16 @@ public class DataBarang extends javax.swing.JFrame {
                 .addComponent(jLabel1)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(25, 25, 25)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel2)
-                            .addComponent(txtId, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(30, 30, 30)
+                        .addComponent(jLabel2))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(7, 7, 7)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jButton1)
-                            .addComponent(jButton7))))
+                            .addComponent(jButton7)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(25, 25, 25)
+                        .addComponent(txtKode, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -305,9 +320,9 @@ public class DataBarang extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void txtIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtIdActionPerformed
+    private void txtKodeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtKodeActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_txtIdActionPerformed
+    }//GEN-LAST:event_txtKodeActionPerformed
 
     private void txtNamaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNamaActionPerformed
         // TODO add your handling code here:
@@ -324,17 +339,17 @@ public class DataBarang extends javax.swing.JFrame {
         String sql = "insert into barang values (?,?,?,?,?,?)";
         try {
             PreparedStatement stat = conn.prepareStatement(sql);
-            stat.setString(1, txtId.getText());
+            stat.setString(1, txtKode.getText());
             stat.setString(2, txtNama.getText());
-            stat.setString(3, txtJual.getText());
+            stat.setString(3, cmbJenis.getSelectedItem().toString());
             stat.setString(4, txtBeli.getText());
-            stat.setString(5, txtStok.getText());
-            stat.setString(6, cmbJenis.getSelectedItem().toString());
+            stat.setString(5, txtJual.getText());
+            stat.setString(6, txtStok.getText());
 
             stat.executeUpdate();
             JOptionPane.showMessageDialog(null, "data berhasil disimpan");
             kosong();
-            txtId.requestFocus();
+            txtKode.requestFocus();
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(null, "data gagal disimpan" + e);
         }
@@ -343,10 +358,9 @@ public class DataBarang extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // TODO add your handling code here:
 
         try {
-            String sql = "update barang set nama=?, harga_jual=?, harga_beli=?, stok=?, jenis=? where id='" + txtId.getText() + "'";
+            String sql = "update barang set nmbrg=?, harga_jual=?, harga_beli=?, stok=?, jenis=? where kdbrg='" + txtKode.getText() + "'";
             PreparedStatement stat = conn.prepareStatement(sql);
             stat.setString(1, txtNama.getText());
             stat.setString(2, txtJual.getText());
@@ -357,7 +371,7 @@ public class DataBarang extends javax.swing.JFrame {
             stat.executeUpdate();
             JOptionPane.showMessageDialog(null, "data berhasil diubah");
             kosong();
-            txtId.requestFocus();
+            txtKode.requestFocus();
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(null, "data gagal diubah" + e);
         }
@@ -369,13 +383,13 @@ public class DataBarang extends javax.swing.JFrame {
         // TODO add your handling code here:
         int ok = JOptionPane.showConfirmDialog(null, "hapus", "konfirmasi dialog", JOptionPane.YES_NO_OPTION);
         if (ok == 0) {
-            String sql = "delete from barang where id = '" + txtId.getText() + "'";
+            String sql = "delete from barang where kdbrg = '" + txtKode.getText() + "'";
             try {
                 PreparedStatement stat = conn.prepareStatement(sql);
                 stat.executeUpdate();
                 JOptionPane.showMessageDialog(null, "data berhasil dihapus");
                 kosong();
-                txtId.requestFocus();
+                txtKode.requestFocus();
             } catch (SQLException e) {
                 JOptionPane.showMessageDialog(null, "data gagal dihapus" + e);
             }
@@ -414,16 +428,16 @@ public class DataBarang extends javax.swing.JFrame {
         String e = tabmode.getValueAt(bar, 4).toString();
         String f = tabmode.getValueAt(bar, 5).toString();
 
-        txtId.setText(a);
+        txtKode.setText(a);
         txtNama.setText(b);
-        txtJual.setText(c);
         txtBeli.setText(d);
-        txtStok.setText(e);
+        txtJual.setText(e);
+        txtStok.setText(f);
 
-        if ("Makanan".equals(f)) {
-            cmbJenis.setSelectedItem("Makanan");
+        if (c != null) {
+            cmbJenis.setSelectedItem(c);
         } else {
-            cmbJenis.setSelectedItem("Minuman");
+            cmbJenis.setSelectedIndex(0);
         }
 
     }//GEN-LAST:event_tblBarangMouseClicked
@@ -499,8 +513,8 @@ public class DataBarang extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable tblBarang;
     private javax.swing.JTextField txtBeli;
-    private javax.swing.JTextField txtId;
     private javax.swing.JTextField txtJual;
+    private javax.swing.JTextField txtKode;
     private javax.swing.JTextField txtNama;
     private javax.swing.JTextField txtStok;
     private javax.swing.JTextField txtcari;

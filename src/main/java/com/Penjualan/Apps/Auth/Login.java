@@ -143,7 +143,7 @@ public class Login extends javax.swing.JFrame {
         String username = txtUsername.getText().trim();
         String password = String.valueOf(txtPassword.getPassword());
 
-        String sql = "SELECT * FROM kasir1 WHERE username=? AND password=?";
+        String sql = "SELECT * FROM kasir WHERE username=? AND password=?";
 
         try (
                 Connection conn = Koneksi.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {

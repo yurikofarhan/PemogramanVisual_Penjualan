@@ -79,7 +79,7 @@ public class FormNota extends javax.swing.JFrame {
 
     protected void kosong() {
         txtId.setText("");
-        txtNama.setText("");
+        txtNamaPelanggan.setText("");
         txtAlamat.setText("");
         txtKodeBarang.setText("");
 //        txtNoBarang.setText("");
@@ -120,7 +120,7 @@ public class FormNota extends javax.swing.JFrame {
         PopupPelanggan Pp = new PopupPelanggan();
         Pp.plgn = this;
         txtId.setText(id);
-        txtNama.setText(nama);
+        txtNamaPelanggan.setText(nama);
         txtAlamat.setText(almt);
     }
 
@@ -128,7 +128,7 @@ public class FormNota extends javax.swing.JFrame {
         PopupBarang Pbrg = new PopupBarang();
         Pbrg.brg = this;
         txtKodeBarang.setText(kdbrg);
-        txtNama1.setText(nmbrg);
+        txtNamaBarang.setText(nmbrg);
         txtHbeli.setText(hb);
         txtHJual.setText(hj);
         txtQyt.requestFocus();
@@ -193,7 +193,7 @@ public class FormNota extends javax.swing.JFrame {
         jLabel6 = new javax.swing.JLabel();
         txtId = new javax.swing.JTextField();
         jLabel7 = new javax.swing.JLabel();
-        txtNama = new javax.swing.JTextField();
+        txtNamaPelanggan = new javax.swing.JTextField();
         jLabel8 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         txtAlamat = new javax.swing.JTextArea();
@@ -203,7 +203,7 @@ public class FormNota extends javax.swing.JFrame {
         jLabel12 = new javax.swing.JLabel();
         txtKodeBarang = new javax.swing.JTextField();
         btnCariBrng = new javax.swing.JButton();
-        txtNama1 = new javax.swing.JTextField();
+        txtNamaBarang = new javax.swing.JTextField();
         jLabel13 = new javax.swing.JLabel();
         jLabel14 = new javax.swing.JLabel();
         txtHbeli = new javax.swing.JTextField();
@@ -259,7 +259,7 @@ public class FormNota extends javax.swing.JFrame {
         jLabel7.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         jLabel7.setText("Nama ");
 
-        txtNama.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        txtNamaPelanggan.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
 
         jLabel8.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         jLabel8.setText("Alamat");
@@ -286,7 +286,7 @@ public class FormNota extends javax.swing.JFrame {
                             .addComponent(jLabel8))
                         .addGap(18, 18, 18)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(txtNama)
+                            .addComponent(txtNamaPelanggan)
                             .addComponent(txtId)
                             .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -306,7 +306,7 @@ public class FormNota extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel7)
-                    .addComponent(txtNama, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtNamaPelanggan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel8)
@@ -328,7 +328,7 @@ public class FormNota extends javax.swing.JFrame {
         btnCariBrng.setText("Cari");
         btnCariBrng.addActionListener(this::btnCariBrngActionPerformed);
 
-        txtNama1.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        txtNamaBarang.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
 
         jLabel13.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         jLabel13.setText("Nama ");
@@ -385,7 +385,7 @@ public class FormNota extends javax.swing.JFrame {
                                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                     .addComponent(txtTotal, javax.swing.GroupLayout.DEFAULT_SIZE, 130, Short.MAX_VALUE)
                                     .addComponent(txtHJual, javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(txtNama1)
+                                    .addComponent(txtNamaBarang)
                                     .addComponent(txtKodeBarang)
                                     .addComponent(txtHbeli, javax.swing.GroupLayout.Alignment.TRAILING)
                                     .addComponent(txtQyt, javax.swing.GroupLayout.Alignment.TRAILING))
@@ -409,7 +409,7 @@ public class FormNota extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel13)
-                    .addComponent(txtNama1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtNamaBarang, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel14)
@@ -588,7 +588,7 @@ public class FormNota extends javax.swing.JFrame {
     private void btnCari2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCari2ActionPerformed
         try {
             String kode = txtKodeBarang.getText();
-            String nama = txtNama.getText();
+            String nama = txtNamaBarang.getText();
             int hargab = Integer.parseInt(txtHbeli.getText());
             int hargaj = Integer.parseInt(txtHJual.getText());
             int qty = Integer.parseInt(txtQyt.getText());
@@ -599,7 +599,7 @@ public class FormNota extends javax.swing.JFrame {
             System.out.println("Error: " + e);
         }
         txtKodeBarang.setText("");
-        txtNama1.setText("");
+        txtNamaBarang.setText("");
         txtHbeli.setText("");
         txtHJual.setText("");
         txtQyt.setText("");
@@ -762,8 +762,8 @@ public class FormNota extends javax.swing.JFrame {
     private javax.swing.JTextField txtId;
     private javax.swing.JTextField txtIdNota;
     private javax.swing.JTextField txtKodeBarang;
-    private javax.swing.JTextField txtNama;
-    private javax.swing.JTextField txtNama1;
+    private javax.swing.JTextField txtNamaBarang;
+    private javax.swing.JTextField txtNamaPelanggan;
     private javax.swing.JTextField txtQyt;
     private javax.swing.JTextField txtTotal;
     private javax.swing.JTextField txtTotalHarga;
