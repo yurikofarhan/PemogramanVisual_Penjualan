@@ -36,7 +36,7 @@ public class Koneksi {
 //                        "Koneksi database berhasil",
 //                        "Informasi",
 //                        JOptionPane.INFORMATION_MESSAGE);
-                System.out.println("Koneksi database berhasil");
+//                System.out.println("Koneksi database berhasil");
             }
 
         } catch (ClassNotFoundException e) {
